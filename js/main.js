@@ -140,6 +140,7 @@ function showLightboxImage(index) {
   }
   lightboxCaption.textContent = trigger.getAttribute("aria-label")
     .replace(/^Open patent document:\s*/i, "")
+    .replace(/^Open project image:\s*/i, "")
     .replace(/^Open (publication|certificate|honours and awards) (?:image|document):?\s*/i, "$1: ");
   previousButton.disabled = activeImageIndex === 0;
   nextButton.disabled = activeImageIndex === activeLightboxTriggers.length - 1;
@@ -148,7 +149,7 @@ function showLightboxImage(index) {
 function openLightbox(trigger) {
   previouslyFocusedElement = document.activeElement;
   const gallery = trigger.closest(".patent-grid, .publication-grid, .certificate-grid, .award-gallery");
-  activeLightboxTriggers = [...gallery.querySelectorAll(".lightbox-trigger")];
+  activeLightboxTriggers = gallery ? [...gallery.querySelectorAll(".lightbox-trigger")] : [trigger];
   showLightboxImage(activeLightboxTriggers.indexOf(trigger));
   lightbox.classList.add("is-open");
   lightbox.setAttribute("aria-hidden", "false");
