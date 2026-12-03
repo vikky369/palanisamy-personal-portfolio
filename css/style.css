@@ -30,7 +30,7 @@ body.lightbox-open { overflow: hidden; }
 a { color: inherit; text-decoration: none; }
 button { color: inherit; font: inherit; }
 img { display: block; max-width: 100%; }
-#experience, #publications, #patents, #projects, #certificates, #honours {
+#experience, #publications, #patents, #projects, #certificates, #skills, #honours {
   scroll-margin-top: calc(var(--header-height) + 18px);
 }
 
@@ -212,7 +212,30 @@ h2 { margin: 0; color: var(--cream); font: 600 clamp(1.6rem, 2.4vw, 2.15rem)/1.2
 .award-star { color: var(--gold); font: 2rem var(--serif); }
 .award-card h3 { margin-bottom: .25rem; font-size: .98rem; }
 .award-card p { margin: 0; color: var(--muted); font-size: .78rem; line-height: 1.6; }
-.award-gallery { display: grid; max-width: 760px; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-top: 1.2rem; }
+.skills-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; gap: 1rem; }
+.skill-card { min-width: 0; padding: 1.1rem; border: 1px solid var(--line); background: var(--navy-card); transition: transform .24s ease, border-color .24s ease, box-shadow .24s ease; }
+.skill-card:hover { transform: translateY(-4px); border-color: var(--aqua); }
+.skill-card summary { display: flex; align-items: center; justify-content: space-between; gap: .75rem; color: var(--aqua); font-size: .98rem; font-weight: 700; line-height: 1.4; list-style: none; cursor: pointer; }
+.skill-card summary::-webkit-details-marker { display: none; }
+.skill-card summary::after { flex: 0 0 auto; color: var(--gold); content: "+"; font-size: 1.2rem; }
+.skill-card[open] { border-color: var(--aqua); }
+.skill-card[open] summary::after { content: "-"; }
+.skill-card summary:focus-visible { outline: 2px solid var(--aqua); outline-offset: 3px; }
+.skill-list { display: flex; flex-wrap: wrap; gap: .45rem; margin: .85rem 0 0; padding: 0; list-style: none; }
+.skill-list li { padding: .28rem .55rem; border: 1px solid var(--line); background: rgba(7, 16, 43, .35); color: var(--muted); font-size: .76rem; line-height: 1.4; }
+.award-entries { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 0; row-gap: 1.5rem; }
+.award-entries:not(.award-entries--four) .award-entry:nth-child(odd):not(:last-child) { border-right: 1px solid var(--line); padding-right: 1rem; }
+.award-entries:not(.award-entries--four) .award-entry:nth-child(even) { padding-left: 1rem; }
+.award-entries--four { grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: 0; row-gap: 1rem; margin-top: 1.75rem; }
+.award-entries--four .award-entry { padding-inline: .75rem; }
+.award-entries--four .award-entry:not(:nth-child(4n)) { border-right: 1px solid var(--line); }
+.award-entries--four .award-gallery { grid-template-columns: 1fr; }
+.award-entries--last { grid-template-columns: 1fr; margin-top: 1.75rem; }
+.award-entry { display: flex; min-width: 0; flex-direction: column; }
+.award-entry-title { margin: 0 0 1rem; color: var(--aqua); font-size: 1.05rem; line-height: 1.45; }
+.award-key-term { color: var(--gold); }
+.award-gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-top: auto; }
+.award-gallery .certificate-card img { height: 188px; object-fit: cover; }
 
 .site-footer { display: flex; min-height: 76px; align-items: center; justify-content: space-between; gap: 1.5rem; padding: 1rem max(1.5rem, calc((100% - 1190px) / 2)); border-top: 1px solid var(--line); background: #050c20; }
 .site-footer p { margin: 0; color: var(--muted); font-size: .78rem; }
@@ -251,6 +274,13 @@ h2 { margin: 0; color: var(--cream); font: 600 clamp(1.6rem, 2.4vw, 2.15rem)/1.2
   .hero-portrait { left: auto; width: min(100%, 310px); }
   .publication-grid, .project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .certificate-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .skills-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .award-entries { grid-template-columns: 1fr; }
+  .award-entries:not(.award-entries--four) .award-entry { border-right: 0; padding-inline: 0; }
+  .award-entries--four { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 0; row-gap: 1rem; }
+  .award-entries--four .award-entry { border-right: 0; padding-inline: 0; }
+  .award-entries--four .award-entry:nth-child(odd):not(:last-child) { border-right: 1px solid var(--line); padding-right: 1rem; }
+  .award-entries--four .award-entry:nth-child(even) { padding-left: 1rem; }
 }
 @media (min-width: 1200px) {
   .hero-tagline { white-space: nowrap; }
@@ -272,12 +302,14 @@ h2 { margin: 0; color: var(--cream); font: 600 clamp(1.6rem, 2.4vw, 2.15rem)/1.2
   .timeline-entry:last-child::after { display: none; }
   .content-section { padding-block: 3.25rem 3.75rem; }
   .section-heading { margin-bottom: 1.6rem; }
-  .publication-grid, .patent-grid, .project-grid, .certificate-grid, .award-grid { grid-template-columns: 1fr; }
+  .publication-grid, .patent-grid, .project-grid, .certificate-grid, .award-grid, .skills-grid { grid-template-columns: 1fr; }
   .paper-preview { height: 230px; }
   .image-card { min-height: 165px; grid-template-columns: minmax(115px, .8fr) 1fr; }
   .image-card img { height: 135px; }
   .certificate-card img { height: 220px; }
   .award-gallery { grid-template-columns: 1fr; }
+  .award-entries--four { grid-template-columns: 1fr; }
+  .award-entries--four .award-entry { border-right: 0; padding-inline: 0; }
   .site-footer { flex-wrap: wrap; align-items: center; padding: 1rem; }
   .site-footer p { order: 3; width: 100%; }
   .back-to-top { margin-left: auto; align-self: center; }
