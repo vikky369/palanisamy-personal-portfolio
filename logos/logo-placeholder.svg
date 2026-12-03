@@ -1,6 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160">
-  <circle cx="80" cy="80" r="80" fill="#eaf4f5"/>
-  <circle cx="80" cy="80" r="71" fill="none" stroke="#35aeb3" stroke-width="4"/>
-  <path d="M47 54h66M47 70h66M47 86h48" fill="none" stroke="#19314e" stroke-linecap="round" stroke-width="7"/>
-  <text x="80" y="119" fill="#19314e" font-family="Arial,sans-serif" font-size="15" font-weight="700" letter-spacing="2" text-anchor="middle">LOGO</text>
-</svg>
