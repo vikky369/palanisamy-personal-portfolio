@@ -142,7 +142,8 @@ h2 { margin: 0; color: var(--cream); font: 600 clamp(1.6rem, 2.4vw, 2.15rem)/1.2
 .publication-card:hover, .project-card:hover, .award-card:hover { transform: translateY(-5px); border-color: rgba(53, 224, 224, .48); box-shadow: 0 14px 35px rgba(0,0,0,.2); }
 .paper-preview { position: relative; height: 210px; overflow: hidden; background: #e8e8e1; }
 .paper-preview iframe { width: 100%; height: 100%; border: 0; background: #fff; pointer-events: none; }
-.paper-link { position: absolute; z-index: 1; inset: 0; }
+.paper-link { position: absolute; z-index: 1; inset: 0; width: 100%; height: 100%; padding: 0; border: 0; background: transparent; cursor: zoom-in; }
+.paper-link:focus-visible { outline: 2px solid var(--aqua); outline-offset: -3px; }
 .paper-preview span { position: absolute; z-index: 2; inset: auto .8rem .8rem auto; padding: .35rem .5rem; background: rgba(7, 16, 43, .86); color: var(--aqua); font-size: .66rem; letter-spacing: .1em; pointer-events: none; }
 .publication-card > :not(.paper-preview), .project-card > div { margin-inline: 1rem; }
 .card-kicker { margin-top: 1rem; margin-bottom: .4rem; color: var(--aqua); font-size: .7rem; font-weight: 700; letter-spacing: .11em; text-transform: uppercase; }
@@ -171,9 +172,18 @@ h2 { margin: 0; color: var(--cream); font: 600 clamp(1.6rem, 2.4vw, 2.15rem)/1.2
 }
 .image-card:hover, .certificate-card:hover { transform: translateY(-4px); border-color: var(--aqua); }
 .image-card img { width: 100%; height: 165px; object-fit: cover; }
+.image-card .patent-pdf-preview { width: 100%; height: 165px; border: 0; background: #fff; pointer-events: none; }
 .image-card-copy { display: grid; gap: .5rem; padding-right: 1.3rem; }
+.image-card-copy .patent-type { color: var(--gold); font-size: .68rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
 .image-card-copy strong { color: var(--aqua); font: 600 1rem/1.5 var(--serif); }
 .image-card-copy small { color: var(--muted); font-size: .76rem; line-height: 1.6; }
+.image-card-copy .patent-details { color: var(--cream); }
+.patent-status, .patent-number { display: inline-block; padding: .08rem .4rem; border: 1px solid transparent; border-radius: 999px; font-size: .7rem; font-weight: 700; line-height: 1.5; }
+.patent-status.is-granted { border-color: rgba(93, 220, 155, .38); background: rgba(52, 168, 109, .18); color: #75e3aa; }
+.patent-number { border-color: rgba(53, 224, 224, .32); background: rgba(53, 224, 224, .12); color: #72eeee; }
+.patent-status.is-plain, .patent-number.is-plain { padding: 0; border: 0; border-radius: 0; background: transparent; }
+.patent-status.is-plain { color: #75e3aa; }
+.patent-number.is-plain { color: #72eeee; }
 .expand-mark { position: absolute; right: .8rem; top: .65rem; color: var(--gold); font-size: 1rem; }
 
 .project-card { display: flex; flex-direction: column; }
@@ -209,10 +219,14 @@ h2 { margin: 0; color: var(--cream); font: 600 clamp(1.6rem, 2.4vw, 2.15rem)/1.2
 .lightbox { position: fixed; z-index: 50; inset: 0; display: none; align-items: center; justify-content: center; gap: clamp(.5rem, 4vw, 3rem); padding: 4rem clamp(1rem, 5vw, 4rem); background: rgba(2, 6, 18, .96); }
 .lightbox.is-open { display: flex; }
 .lightbox-figure { display: flex; max-width: min(88vw, 1050px); max-height: 82vh; flex-direction: column; align-items: center; margin: 0; }
+.lightbox-figure.has-pdf { width: min(80vw, 1050px); min-width: 0; flex: 0 1 1050px; }
+.lightbox-pdf:not([hidden]) { width: 100%; min-width: 0; height: 75vh; max-width: 100%; max-height: 75vh; flex: 0 1 auto; border: 0; background: #fff; }
+.lightbox-pdf[hidden], .lightbox-image[hidden] { display: none !important; }
 .lightbox-image { max-width: 100%; max-height: 75vh; object-fit: contain; }
 .lightbox-caption { margin-top: .75rem; color: var(--cream); font-size: .8rem; text-align: center; }
 .lightbox-close, .lightbox-prev, .lightbox-next { display: grid; width: 46px; height: 46px; flex: 0 0 auto; place-items: center; border: 1px solid rgba(255,255,255,.3); border-radius: 50%; background: rgba(255,255,255,.08); color: #fff; cursor: pointer; font-size: 2rem; line-height: 1; transition: background .2s, color .2s; }
-.lightbox-close:hover, .lightbox-prev:hover, .lightbox-next:hover { background: var(--aqua); color: var(--navy); }
+.lightbox-close:hover, .lightbox-prev:hover:not(:disabled), .lightbox-next:hover:not(:disabled) { background: var(--aqua); color: var(--navy); }
+.lightbox-prev:disabled, .lightbox-next:disabled { cursor: not-allowed; opacity: .35; }
 .lightbox-close { position: absolute; top: 1.25rem; right: 1.5rem; font-size: 1.8rem; }
 .lightbox[aria-hidden="true"] { visibility: hidden; }
 
@@ -268,6 +282,7 @@ h2 { margin: 0; color: var(--cream); font: 600 clamp(1.6rem, 2.4vw, 2.15rem)/1.2
   .lightbox { gap: .4rem; padding-inline: .5rem; }
   .lightbox-prev, .lightbox-next { width: 38px; height: 38px; font-size: 1.7rem; }
   .lightbox-figure { max-width: calc(100vw - 100px); }
+  .lightbox-figure.has-pdf { width: calc(100vw - 108px); }
 }
 
 @media (max-width: 1200px) {

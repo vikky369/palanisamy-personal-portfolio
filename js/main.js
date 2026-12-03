@@ -109,24 +109,47 @@ window.addEventListener("load", () => {
 
 const lightbox = document.querySelector(".lightbox");
 const lightboxImage = document.querySelector(".lightbox-image");
+const lightboxPdf = document.querySelector(".lightbox-pdf");
+const lightboxFigure = document.querySelector(".lightbox-figure");
 const lightboxCaption = document.querySelector(".lightbox-caption");
-const lightboxTriggers = [...document.querySelectorAll(".lightbox-trigger")];
 const closeButton = document.querySelector(".lightbox-close");
+const previousButton = document.querySelector(".lightbox-prev");
+const nextButton = document.querySelector(".lightbox-next");
+let activeLightboxTriggers = [];
 let activeImageIndex = 0;
 let previouslyFocusedElement = null;
 
 function showLightboxImage(index) {
-  activeImageIndex = (index + lightboxTriggers.length) % lightboxTriggers.length;
-  const trigger = lightboxTriggers[activeImageIndex];
-  const image = trigger.querySelector("img");
-  lightboxImage.src = image.currentSrc || image.src;
-  lightboxImage.alt = image.alt;
-  lightboxCaption.textContent = trigger.getAttribute("aria-label").replace(/^Open (patent|certificate|honours and awards) image:? ?/i, "$1: ");
+  if (index < 0 || index >= activeLightboxTriggers.length) return;
+  activeImageIndex = index;
+  const trigger = activeLightboxTriggers[activeImageIndex];
+  const pdfUrl = trigger.dataset.pdf;
+  if (pdfUrl) {
+    lightboxImage.hidden = true;
+    lightboxPdf.hidden = false;
+    lightboxFigure.classList.add("has-pdf");
+    lightboxPdf.src = pdfUrl;
+  } else {
+    const image = trigger.querySelector("img");
+    lightboxPdf.hidden = true;
+    lightboxPdf.src = "about:blank";
+    lightboxFigure.classList.remove("has-pdf");
+    lightboxImage.hidden = false;
+    lightboxImage.src = image.currentSrc || image.src;
+    lightboxImage.alt = image.alt;
+  }
+  lightboxCaption.textContent = trigger.getAttribute("aria-label")
+    .replace(/^Open patent document:\s*/i, "")
+    .replace(/^Open (publication|certificate|honours and awards) (?:image|document):?\s*/i, "$1: ");
+  previousButton.disabled = activeImageIndex === 0;
+  nextButton.disabled = activeImageIndex === activeLightboxTriggers.length - 1;
 }
 
-function openLightbox(index) {
+function openLightbox(trigger) {
   previouslyFocusedElement = document.activeElement;
-  showLightboxImage(index);
+  const gallery = trigger.closest(".patent-grid, .publication-grid, .certificate-grid, .award-gallery");
+  activeLightboxTriggers = [...gallery.querySelectorAll(".lightbox-trigger")];
+  showLightboxImage(activeLightboxTriggers.indexOf(trigger));
   lightbox.classList.add("is-open");
   lightbox.setAttribute("aria-hidden", "false");
   document.body.classList.add("lightbox-open");
@@ -137,18 +160,22 @@ function closeLightbox() {
   lightbox.classList.remove("is-open");
   lightbox.setAttribute("aria-hidden", "true");
   document.body.classList.remove("lightbox-open");
+  lightboxPdf.src = "about:blank";
+  lightboxPdf.hidden = true;
+  lightboxFigure.classList.remove("has-pdf");
+  lightboxImage.hidden = false;
   if (previouslyFocusedElement) previouslyFocusedElement.focus();
 }
 
-lightboxTriggers.forEach((trigger, index) => {
-  trigger.addEventListener("click", () => openLightbox(index));
+document.querySelectorAll(".lightbox-trigger").forEach((trigger) => {
+  trigger.addEventListener("click", () => openLightbox(trigger));
 });
 
 closeButton.addEventListener("click", closeLightbox);
-document.querySelector(".lightbox-prev").addEventListener("click", () => {
+previousButton.addEventListener("click", () => {
   showLightboxImage(activeImageIndex - 1);
 });
-document.querySelector(".lightbox-next").addEventListener("click", () => {
+nextButton.addEventListener("click", () => {
   showLightboxImage(activeImageIndex + 1);
 });
 
