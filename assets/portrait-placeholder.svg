@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 480">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#183762"/>
+      <stop offset="1" stop-color="#07102b"/>
+    </linearGradient>
+    <clipPath id="circle"><circle cx="240" cy="240" r="236"/></clipPath>
+  </defs>
+  <g clip-path="url(#circle)">
+    <rect width="480" height="480" fill="url(#bg)"/>
+    <circle cx="240" cy="185" r="86" fill="#35e0e0" fill-opacity=".72"/>
+    <path d="M70 485c12-111 73-170 170-170s158 59 170 170" fill="#f7d64b" fill-opacity=".85"/>
+    <path d="M158 189c0-53 34-91 82-91s82 38 82 91v17c0 54-34 96-82 96s-82-42-82-96z" fill="#f4f1e8"/>
+    <path d="M156 175c8-65 41-96 87-96 52 0 81 39 83 92-26-8-50-26-64-48-20 29-56 46-106 52z" fill="#09142e"/>
+    <text x="240" y="444" fill="#07102b" font-family="Arial,sans-serif" font-size="19" font-weight="700" letter-spacing="3" text-anchor="middle">ADD YOUR PHOTO</text>
+  </g>
+</svg>
