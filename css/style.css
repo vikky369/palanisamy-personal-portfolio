@@ -310,9 +310,12 @@ h2 { margin: 0; color: var(--cream); font: 600 clamp(1.6rem, 2.4vw, 2.15rem)/1.2
 @media (max-width: 600px) {
   .section-wrap { width: min(100% - 2rem, 440px); }
   .hero { grid-template-columns: 1fr; gap: 2.5rem; padding-block: 3.5rem; }
+  .hero-copy { min-width: 0; }
   .hero-portrait { order: -1; }
   .hero-tagline { font-size: 23.5px; white-space: normal; }
-  .hero h1 { font-size: clamp(1.4rem, 7.2vw, 2.65rem); }
+  .hero h1 { font-size: clamp(1.4rem, 7.2vw, 2.65rem); white-space: normal; }
+  .hero-role { min-width: 0; }
+  .social-links { flex-wrap: wrap; gap: .8rem 1rem; }
   .hero-portrait { width: min(72vw, 270px); }
   .timeline-section { padding-bottom: 3.5rem; }
   .education-section { padding-top: 2rem; }
